@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={The conductivity cost of neutral coatings},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}TRANSPORT \quad / \quad NEUTRAL INCLUSIONS}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Sfun}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\tht}{\theta}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\sg}{\sigma}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad MULTIPOLE CANCELLATION}\par
+{\Huge\bfseries\color{ink}The conductivity cost of neutral coatings\par}
+{\large Xinglang Zhang (Independent Researcher) and Zhiqing Cui (HKUST)}
+\par Equal contributions. Research note for review, 26 December 2026.
+
+\subt{How extreme must the two materials be?}
+Cut an insulating circular hole of radius one in an infinite conducting sheet. Coat the annulus $1<r<\ee$ by finitely many concentric isotropic layers, with positive constant conductivity on each. The exterior conductivity is one. For the static equation
+\[
+ \nabla\cdot(\sg\nabla u)=0,\qquad \partial_r u|_{r=1}=0,
+\]
+require continuity of potential and normal current at every interface. For an incident field $r^j\cos(j\tht)$, $j\ge1$, the exterior solution takes the form
+\[
+ (r^j+c_jr^{-j})\cos(j\tht).
+\]
+Call the coating neutral through order $N$ if $c_1=\cdots=c_N=0$. The same holds for the sine fields by rotation. Layer counts and thicknesses are unrestricted.
+
+Let $K_N$ be the infimum of $K\ge1$ allowing such a coating with $1/K\le\sg\le K$. Write
+\[
+ C_N=\tfrac12(K_N+K_N^{-1}),\qquad H_N=\sum_{j=1}^N1/j .
+\]
+\textbf{Open question.} Can the first $N$ multipoles be cancelled at asymptotically the following cost, to additive accuracy tending to zero?
+\[
+ \boxed{\displaystyle C_N=2H_N-H_{2N}+o(1)\qquad(N\to\infty).}
+\]
+
+\subt{Results proposed for checking}
+We prove the lower bound $C_N\ge2H_N-H_{2N}$ and the upper bound
+\[
+ C_N\le\log N+1.21+o(1).
+\]
+Thus $K_N=2\log N+O(1)$. The upper bound uses only the two reciprocal conductivities of the chosen contrast, with \emph{exact} neutrality at every finite order. The remaining question asks whether $C_N-\log N$ tends to $\gamma-\log 2=-0.11593\ldots$, where $\gamma$ is Euler's constant.
+\page{1 \quad Transfer in logarithmic radius}
+Set $t=\log r$ and continue the angular index to a parameter $z\in\C$. Write $u$ now for the radial amplitude, and $v=\sg u'/z$, where the prime in this paragraph is a $t$ derivative. Separation of variables gives
+\[
+ \frac{\mathrm d}{\mathrm dt}
+ \begin{pmatrix}u\\v\end{pmatrix}
+ =z\begin{pmatrix}0&\sg^{-1}\\\sg&0\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}.
+ \tag{1}
+\]
+Continuity of both entries represents the interface conditions. Use (1) also at $z=0$ by continuation. The layer matrix at thickness $d$ in $t$ has diagonal entries $\cosh(zd)$ and off-diagonal entries $\sg^{-1}\sinh(zd),\sg\sinh(zd)$.
+
+Start at the insulating core with $(u,v)=(1,0)$. At the outer surface put
+\[
+ E(z)=u(z)+v(z),
+\]
+using the entire endpoint functions from (1). Diagonal transfer entries are even and off-diagonal entries odd. Hence for positive integer $j$ the ratio of decaying to growing amplitude there is $E(-j)/E(j)=c_j\ee^{-2j}$. The denominator is positive by (1). Neutrality is precisely $E(-j)=0$ for $1\le j\le N$. We do not require exact cancellation of any higher mode.
+
+\subt{An integrated cost}
+The symmetric material budget on a logarithmic interval is
+\[
+ S=\frac12\int(\sg+\sg^{-1})\dd t.
+\]
+On the prescribed interval of length one this is at most $(K+1/K)/2$. We first prove the stronger bound $S\ge2H_N-H_{2N}$ for every neutral coating. Later we build on a longer interval with moderate conductivities, then use its integrated cost to fit a two-material coating into length one.
+
+The transfer approach to vanishing polarization tensors in circular geometry is standard [1,2]. The following integral comparison uses both columns of the transfer matrix, even though the physical input uses only the first.
+\page{2 \quad Polynomial approximants}
+Subdivide every layer of (1) into steps of size $h$. In one step make the two successive updates
+\[
+ v\leftarrow v+z h\sg u,\qquad
+ u\leftarrow u+z h\sg^{-1}v.
+\]
+Allow step sizes to differ so layer endpoints are included. As the largest step shrinks, the products converge to the true matrix locally uniformly in $z$. The error per step on a compact set is $O(h^2)$ by Taylor expansion and all step products are bounded by an exponential in the total interval length. This also yields convergence by telescoping.
+
+Write the polynomial product and its two column sums as
+\[
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ P=a+c,\qquad Q=b+d .
+\]
+Then $P(0)=Q(0)=1$, $\det M=1$, $P'(0)=\int\sg\dd t$ and $Q'(0)=\int\sg^{-1}\dd t$. In particular $S=(P'(0)+Q'(0))/2$ exactly at every mesh size.
+
+\subt{Stability of the polynomials}
+For $\Re z\ge0$ each update increases $\Re(\bar u v)$ weakly, by a nonnegative multiple of either $|u|^2$ or $|v|^2$. Starting from $(1,0)$ a zero of $P$ would therefore require both entries to vanish, impossible by invertibility. So every root of $P$ is in the open left half-plane. The ratio $Q/P$ is proper, tending to zero at infinity, because after $m$ steps $a$ has degree $2m$ with positive leading coefficient, whereas the other entries have smaller degree.
+
+At $z=\ii y$ the diagonal entries are real and the off-diagonal ones purely imaginary, by parity. The determinant identity gives
+\[
+ \Re\frac{Q(\ii y)}{P(\ii y)}
+ =\frac{1}{|P(\ii y)|^2}.
+\]
+The Poisson formula on the right half-plane thus gives, for $x>0$,
+\[
+ \frac{Q(x)}{P(x)}=\frac2\pi\int_0^\infty
+   \frac{x}{x^2+y^2}\frac{\dd y}{|P(\ii y)|^2}.
+\]
+Indeed its left side is real and the harmonic real part is bounded and continuous up to the boundary, including infinity.
+\page{3 \quad A comparison for adding roots}
+Subtract one in the Poisson formula, divide by $x$ and let $x\downarrow0$. The subtracted boundary value differs from zero by $O(y^2)$ at the origin. Dominated convergence gives
+\[
+ S=P'(0)+\frac1\pi\int_0^\infty
+       \frac{|P(\ii y)|^{-2}-1}{y^2}\dd y .
+\]
+For any real polynomial $P$ normalized to one at zero with all roots in the open left half-plane,
+\[
+ P'(0)=\frac1\pi\int_0^\infty\frac{\log |P(\ii y)|^2}{y^2}\dd y .
+\]
+Integrate the analytic branch of $\log P(z)/z^2$ with $\log P(0)=0$ around the right half-disk, traversing the imaginary axis upward and indenting around zero to the right. The small arc contributes $\ii\pi P'(0)$ in the limit. The large arc vanishes by logarithmic growth. Pairing opposite imaginary points gives the formula. Define
+\[
+ \Sfun(P)=\frac1\pi\int_0^\infty
+ \frac{\log|P(\ii y)|^2+|P(\ii y)|^{-2}-1}{y^2}\dd y .
+ \tag{2}
+\]
+We have shown that $S=\Sfun(P)$ for the products of Section 2.
+
+\subt{The possible loss at imaginary frequencies}
+Let $B$ be one normalized real linear factor or a conjugate pair of factors, still with roots strictly left of the imaginary axis. Set $w=|P(\ii y)|^{-2}$. Since $v^{-1}-1\ge-\log v$ for $v>0$,
+\[
+ \Sfun(PB)-\Sfun(P)
+ \ge\frac1\pi\int_0^\infty(1-w)
+              \frac{\log|B(\ii y)|^2}{y^2}\dd y .
+\]
+If $P$ has only real roots then $1-w$ increases from zero and the right side is nonnegative. Indeed $|B(\ii y)|^2-1$ is either nonnegative or crosses from negative to positive exactly once, being $y^2$ times a constant or an increasing affine function of $y^2$. The unweighted log integral divided by $\pi$ equals $B'(0)>0$. In the crossing case bound $1-w$ by its value at the crossing on the appropriate side of each sign.
+
+This last argument by itself applies only while $P$ has real roots. We handle a general product next.
+\page{4 \quad The finite-order lower bound}
+If $P$ has only real negative roots and $B$ is any product of normalized stable real factors and conjugate pairs, the same pointwise inequality still holds for the entire product $B$. On the right side decompose its logarithm into the sum of the individual log terms. Each is nonnegative after integration by Section 3, using the \emph{same} weight $1-w$ throughout. Hence $\Sfun(PB)\ge\Sfun(P)$.
+
+For the transfer approximations one must allow multiple roots to split. Write $P_m$ for the approximating polynomial and extract a real normalized factor $D_m$ containing the roots in fixed small disjoint disks centered at $-1,\ldots,-N$. For a neutral coating these disks can be chosen to contain no other zeros of the limiting $E$. By local uniform convergence and Rouch\'e's theorem their roots converge with multiplicities, so
+\[
+ D_m\longrightarrow D=\prod_{j=1}^N(1+z/j)^{d_j},\qquad d_j\ge1 .
+\]
+The $D_m$ can have nonreal roots. To justify the preceding comparison for large $m$, note that each root in these disks is either real or has $|\Im z|<|\Re z|$. Thus $|D_m(\ii y)|^2$ is increasing for $y>0$, since this is true of each conjugate pair by direct expansion. This is exactly the property of the real-root base used in Section 3. Consequently $S=\Sfun(P_m)\ge\Sfun(D_m)$.
+
+The latter costs converge to $\Sfun(D)$ by dominated convergence. The fixed-degree factors stay uniformly separated from the imaginary axis, have modulus at least one there, and give a uniform $O(y^2)$ bound on their logarithms near zero and $O(\log(2+y))$ at infinity. Removing repeated real factors now gives
+\[
+ S\ge\Sfun(D)\ge\Sfun(B_N),\qquad B_N(z)=\prod_{j=1}^N(1+z/j).
+\]
+
+\subt{An exact evaluation}
+Put $w_N=|B_N(\ii y)|^{-2}=\prod_{j=1}^N j^2/(j^2+y^2)$ and $w_0=1$. The first term in (2) integrates to $H_N$. For the other term,
+\[
+ \frac1\pi\int_0^\infty\frac{w_{N-1}-w_N}{y^2}\dd y
+ =\frac1{\pi N^2}\int_0^\infty w_N\dd y=\frac1{2N(2N-1)}.
+\]
+\page{5 \quad From the lower bound to synthesis}
+To check the last equality, partial fractions in $y^2$ give
+\[
+ w_N=2\sum_{j=1}^N(-1)^{j-1}\frac{(N!)^2}{(N-j)!(N+j)!}
+                    \frac{j^2}{j^2+y^2}.
+\]
+Evaluate residues at the simple poles to see this. Use the binomial identity
+\[
+ \sum_{j=1}^N(-1)^{j-1}j\binom{2N}{N-j}=\binom{2N-2}{N-1}.
+\]
+Indeed the left side is the coefficient of $t^{N-1}$ in $(1+t)^{2N}(1+t)^{-2}$. Integrating the fractions gives $\int_0^\infty w_N\dd y=\pi N/[2(2N-1)]$. Summing the differences on the previous page gives $H_{2N}-H_N$ with the subtracted sign. This proves
+\[
+ C_N\ge 2H_N-H_{2N}.
+ \tag{3}
+\]
+In particular a lower bound on the integrated cost follows from exact cancellation, independently of the number or thickness of layers.
+
+\subt{Strategy for the other direction}
+We first design a virtual coating of logarithmic thickness
+\[
+ T=\log(cN),\qquad c=27/10,\qquad N\ge2 .
+\]
+The virtual conductivities will stay within a bounded factor of one. Since $T$ itself grows, a uniform pointwise bound alone does not give the right leading coefficient of the integrated cost. We show that the appreciable conductivity changes can be confined in an integrated sense to a bounded distance from the inner edge.
+
+Use $M$ equal virtual layers of thickness $\Delta=T/M$. At a mode $z>0$ put $q=\exp(-2\Delta z)$. With $M$ arbitrarily large we can approximate desired locations of interfaces. We need exact zeros at $q_j=\exp(-2\Delta j)$ for $1\le j\le N$, even for each finite $M$ used in the construction.
+
+Finally, a second subdivision fits this virtual coating into the prescribed physical annulus. A finite number of isotropic sublayers suffices by a local correction of the exact zeros. We take these subdivision limits separately at fixed $N$ and make no efficiency claim for the number of layers.
+\page{6 \quad Realization by layer reflection}
+Inside a medium of conductivity $k>0$ define the local reflection ratio $(u-v/k)/(u+v/k)$. Through a layer it is multiplied by $q$, since $u\pm v/k$ propagate with exponents $\pm z$. At an interface from conductivity $k$ to $k_0$ in the outward direction it becomes $(d+R)/(1+dR)$ in terms of its previous value $R$, where $d=(k_0-k)/(k_0+k)$. At the inner insulating boundary the ratio is one.
+
+Number layers from outside to inside. If $k_0=1$ and $d_i=(k_{i-1}-k_i)/(k_{i-1}+k_i)$, the outside reflection is therefore given by
+\[
+ R_{M+1}=1,\qquad R_i=\frac{d_i+qR_{i+1}}{1+d_i q R_{i+1}},\qquad
+ k_i=\prod_{\ell=1}^i\frac{1-d_\ell}{1+d_\ell}.
+ \tag{4}
+\]
+Here $R_1$ is the physical decaying-to-growing amplitude ratio at the virtual surface in the exterior medium.
+
+\subt{Extracting the interfaces}
+For a real monic polynomial $P(q)=q^m+\sum_{j=0}^{m-1}a_j q^j$ put $P^*(q)=q^mP(1/q)$ and let $e(P)=\sum_{j<m}|a_j|$. Suppose $e(P)\le e_0<1$. Starting with $m=M$, set
+\[
+ d=P(0),\qquad P_{\rm next}=\frac{P-dP^*}{q(1-d^2)} .
+\]
+Then $P_{\rm next}$ is monic of degree $m-1$, and
+\[
+ e(P_{\rm next})\le\frac{e(P)-|d|}{1-|d|}\le e_0.
+\]
+Indeed each remaining lower coefficient is $(a_j-d a_{m-j})/(1-d^2)$ for $1\le j<m$. In particular $|d|<1$ at every step. Algebra gives $P/P^*=(d+qP_{\rm next}/P_{\rm next}^*)/(1+dqP_{\rm next}/P_{\rm next}^*)$. The final polynomial is one. Thus $R_1=P/P^*$ by (4), with strictly positive conductivities depending smoothly on the starting coefficients. All reversed polynomials are nonzero on $|q|\le1$ by the coefficient bound.
+\page{7 \quad Locating the conductivity changes}
+Each extracted interface affects all layers deeper in the coating. We need a bound on the sum of the first $i$ interface magnitudes in terms of the first $i$ coefficients of the starting polynomial. Put
+\[
+ D_i=\sum_{j=0}^{i-1}|a_j|,\qquad
+ |\log k_i|\le C(e_0) D_i,\qquad
+ C(e_0)=\frac{2}{(1-e_0)(1-e_0^2)} .
+ \tag{5}
+\]
+To prove this, let $p$ be the absolute sum of an initial segment of lower coefficients in the current polynomial, starting with the constant. Let $p'$ denote the sum for the segment one shorter after extracting $d$. Then
+\[
+ (1-d^2)p'\le p-|d|+|d|(e_0-|d|),
+ \qquad p-p'\ge(1-e_0)|d|.
+\]
+For the second inequality use $p'\le e_0$. Iterating from a segment of length $i$ yields $\sum_{j=1}^i|d_j|\le D_i/(1-e_0)$. The derivative of $2\operatorname{arctanh}d$ on this interval gives (5).
+
+\subt{Choosing only $N$ nonzero lower coefficients}
+Put $x_*=\exp(-2T)=1/(cN)^2$ and take
+\[
+ x_j=\sin^2\left(\frac{j\pi}{2N}\right),\qquad 1\le j\le N .
+\]
+Since $x_1\ge N^{-2}$, these lie in $(x_*,1]$. For large enough $M$, choose distinct indices $0\le i_j<M$ so that
+$X_j=\exp(-2\Delta i_j)\to x_j$ as $M\to\infty$. Let $\ell_j$ be the Lagrange basis polynomial at $X_j$ for these $N$ nodes. Set
+\[
+ P(q)=q^M+\sum_{j=1}^N A_j q^{i_j},\qquad
+ A_j=-\frac{x_*}{X_j}\ell_j(x_*).
+ \tag{6}
+\]
+Interpolation of $x^{n-1}$ gives $x_*^n+\sum_j A_jX_j^n=0$ for $1\le n\le N$. Thus $P(q_n)=0$ exactly, even after rounding the nodes onto the finite mesh and recomputing the coefficients there. These same $N$ coefficients will later be varied to preserve the zeros after layering.
+\page{8 \quad Chebyshev bounds for the virtual cost}
+At fixed $N$ the coefficients in (6) converge to their versions at the limiting nodes. Since $x_*<x_1$, the limiting $|\ell_j(x_*)|$ is at most $|\ell_j(0)|$, now using the limiting Lagrange basis. Its value at zero in absolute value is two for $j<N$ and one for $j=N$.
+
+To see this, adjoin $x_0=0$. A node polynomial is $F(x)=x(1-x)T_N'(1-2x)$ with $T_N(\cos\theta)=\cos(N\theta)$. Then $|\ell_j(0)|=|F'(0)/F'(x_j)|$. The endpoint derivative magnitudes of $F$ are $N^2$ and the interior ones are $N^2/2$ by differentiating the cosine formula. Therefore the limiting $|A_j|$ are bounded by
+\[
+ b_{j,N}=\frac{2-\mathbf1_{j=N}}{c^2N^2 x_j},\qquad
+ \sum_{j=1}^N b_{j,N}=\frac{4N^2-1}{3c^2N^2}< d_*:=\frac4{3c^2}.
+\]
+For the sum use $\sum_{j=1}^{2N-1}\csc^2(j\pi/(2N))=((2N)^2-1)/3$, obtained by differentiating the cotangent sum for $2N\cot(2Nt)$ and comparing the constant terms at zero. The cotangent sum itself follows by logarithmic differentiation of the sine product for $\sin(2Nt)$. Consequently we can use $e_0=d_*<0.183$ for all sufficiently fine meshes at fixed $N$.
+
+\subt{A finite upper expression}
+Let $s_M=\sum_{i=1}^M\Delta\cosh(\log k_i)$ be the virtual integrated cost. Since $\cosh v-1$ divided by $v^2$ is increasing for $v>0$, (5) implies
+\[
+ s_M-T\le \frac{\cosh(C(d_*)d_*)-1}{d_*^2}
+           \sum_{i=1}^M\Delta D_i^2 .
+\]
+Define $y_j=\log(cN\sqrt{x_j})$ and $y_0=0$. A coefficient at $i_j$ enters the bound over the last $T-i_j\Delta\to y_j$ units of thickness. There are only $N$ steps in the cumulative bound. Hence
+\[
+ \limsup_{M\to\infty}\sum_{i=1}^M\Delta D_i^2
+ \le\sum_{j=1}^N (y_j-y_{j-1})
+              \left(\sum_{k=j}^N b_{k,N}\right)^2 .
+ \tag{7}
+\]
+\page{9 \quad Compressing the virtual coating}
+We first show that $C_N\le s_M$ for every sufficiently fine virtual mesh. Put $s=s_M$, $K=s+\sqrt{s^2-1}$, so $(K+K^{-1})/2=s$. We have $s\ge T\ge\log(5.4)$ and $K>\max_i\{k_i,1/k_i\}$ by (5) and $e_0=d_*$. In particular $s>1$.
+
+Give virtual layer $i$ a physical logarithmic thickness
+\[
+ h_i=\frac{\Delta(k_i+k_i^{-1})}{2s},\qquad \sum_i h_i=1 .
+\]
+Split this layer between the two physical conductivities $K$ and $1/K$, using fraction
+\[
+ t_i=\frac{2s k_i/(k_i+k_i^{-1})-K^{-1}}{K-K^{-1}}
+\]
+of the higher one. This lies strictly between zero and one since $1/K<k_i<K$. Thus the averages of conductivity and reciprocal conductivity satisfy
+\[
+ h_i\langle\sg\rangle_i=\Delta k_i,\qquad
+ h_i\langle\sg^{-1}\rangle_i=\Delta/k_i .
+\]
+Both entries of the virtual generator in (1) are obtained exactly at the level of averages.
+
+\subt{Finite layers}
+Use $m$ identical periods in layer $i$, each consisting of thicknesses $t_i h_i/m$ and $(1-t_i)h_i/m$ of the high and low conductivities, respectively, in outward order. Denote the two corresponding generators in (1) by $G_+,G_-$. On a single period the matrix is
+\[
+ \exp\!\left((1-t_i)h_i G_-/m\right)
+ \exp\!\left(t_i h_i G_+/m\right).
+\]
+As $m\to\infty$ its $m$th power converges to the virtual layer matrix. This holds locally in $C^1$ with respect to all $A_j$ in (6), at fixed $N,M$ and each mode used. Indeed $k_i,s,K,h_i,t_i$ are smooth in an open neighborhood with strict margins. The single-period product is identity plus its averaged generator divided by $m$ (including $h_i$), with $O(m^{-2})$ remainder also for the first derivatives. Taking the logarithm near identity, multiplying by $m$ and exponentiating proves the assertion. Multiplication over the fixed finite layers preserves this convergence.
+\page{10 \quad Preserving exact zeros}
+For each $m$, take as output the $N$ physical reflection ratios at modes $1,\ldots,N$ as functions of the $A_j$. Their denominators stay positive by (1). In the limit the outputs are $P(q_n)/P^*(q_n)$, vanishing at the interpolating coefficients (6). At that point the derivative matrix of the limiting outputs has entries
+\[
+ J_{nj}=\frac{X_j^n}{P^*(q_n)} .
+\]
+This is invertible by the Vandermonde determinant since the $X_j$ are positive and distinct. Denote the finite output vector by $F_m$. On a small closed ball centered at the interpolating coefficients, the map
+\[
+ A\longmapsto A-J^{-1}F_m(A)
+\]
+has Lipschitz constant at most $1/2$ for all large $m$ by the $C^1$ convergence of Section 9. Its displacement at the center tends to zero, so it maps the ball to itself. A fixed point yields exact neutral layers, and the fixed points tend to the center. In particular their symmetric costs tend to $s_M$. This proves $C_N\le s_M$ without admitting a limit medium among the admissible coatings.
+
+\subt{Taking the order large}
+For each fixed $j$,
+\[
+ \lim_{N\to\infty} b_{j,N}=\frac8{c^2\pi^2 j^2},\qquad
+ b_{j,N}\le\frac2{c^2 j^2}
+\]
+by the sine bound on $[0,\pi/2]$. Also $y_1\le\log(c\pi/2)$ and for $j\ge2$,
+\[
+ y_j-y_{j-1}\le\log(j/(j-1))\le1/(j-1).
+\]
+This follows because $\sin t/t$ decreases. The summands in (7) for $j\ge2$ have a summable bound proportional to $(j-1)^{-3}$. Their limiting upper sum is bounded by
+$(8/(c^2\pi^2))^2\sum_{j=2}^\infty(j-1)^{-3}$ since $\sum_{k\ge j}k^{-2}\le1/(j-1)$. The cubic series is at most $5/4$ by keeping its first two terms and integrating the tail from two. Combining the estimates gives
+\[
+ \limsup_{N\to\infty}(C_N-\log N)
+ \le\log c+[\cosh(C(d_*)d_*)-1]\!
+       \left[\log(c\pi/2)+\frac{45}{\pi^4}\right]<1.21 .
+ \tag{8}
+\]
+\page{11 \quad Independent finite witnesses}
+For $N=1$, a constant coating of conductivity $\coth(1)$ is optimal. Indeed for $Y=v/u$ at $z=1$ we have $Y(0)=0$ and $Y'=\sg-Y^2/\sg\le K-Y^2/K$. Comparison gives $Y(1)\le K\tanh(1)$. A constant coating at $K$ attains this value. Hence $C_1=\coth(2)>1$ and the harmonic lower bound is not an equality for every order.
+
+\subt{Exactly $N$ alternating layers}
+The following test uses $N$ physical layers, independent of the many-layer upper bound. Start at the hole with conductivity $K$, then alternate $1/K,K,\ldots$ outwards. Let $x$ consist of the first $N-1$ widths in log radius and the value of $K$. The final width is one minus the sum of those $N-1$ widths. For mode $j$, starting with $Y=0$, each layer of width $h$ and conductivity $k$ gives
+\[
+ F(Y,h,k)=\frac{Y+k\tau}{1+Y\tau/k},\qquad \tau=\tanh(jh).
+\]
+Define $f_j(x)$ as the final $Y$ minus one. At $D=1+Y\tau/k$, the partial derivatives of $F$ with respect to $Y,h,k$, respectively, are
+\[
+ \frac{1-\tau^2}{D^2},\qquad
+ \frac{j(1-\tau^2)(k-Y^2/k)}{D^2},\qquad
+ \frac{\tau+2Y\tau^2/k+Y^2\tau/k^2}{D^2}.
+\]
+We propagate these derivatives by the chain rule, including the dependence of the last width on each preceding one.
+
+\subt{How to check the boxes}
+Each supplied vector $a$ of integers specifies a center $p=10^{-90}a$. On the closed sup-norm ball $X$ about $p$ of radius $\rho=10^{-48}$ check that all widths are positive and $K>1$. With $L=f'(p)^{-1}$, enclose $b=Lf(p)$ and $D_X=I-Lf'(X)$ using real balls, including the inverse calculation. For each row check
+\[
+ |b_i|+\rho\sum_j\sup|(D_X)_{ij}|<\rho.
+\]
+This verifies contraction and inclusion for $x\mapsto x-Lf(x)$. A unique neutral point exists inside each box. Uniqueness outside that box is not asserted. Neither this check nor the upper bound assumes that an optimal coating must use only the extreme conductivities.
+\page{12 \quad What the finite checks show}
+\begin{center}
+\includegraphics[width=\linewidth]{coating.png}
+\end{center}
+The left panel shows the eight-layer example from core to exterior. On the right each point corresponds to a different exactly neutral coating. The line merely connects samples. Positions use the supplied centers with rounding for display.
+
+Let $L_N=2H_N-H_{2N}$. The following entries enclose selected trial values after rounding outwards. The right column bounds the excess over $L_N$ of the corresponding trial cost, hence also bounds $C_N-L_N$ from above.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$N$ & Trial $K$ & Trial $(K+K^{-1})/2-L_N$ \\
+\midrule
+2 & $(1.76562,1.76563)$ & $(0.24933,0.24934)$ \\
+4 & $(2.71425,2.71426)$ & $(0.09253,0.09254)$ \\
+8 & $(3.94911,3.94912)$ & $(0.04618,0.04619)$ \\
+16 & $(5.27224,5.27225)$ & $(0.02799,0.02800)$ \\
+24 & $(6.06504,6.06505)$ & $(0.02184,0.02185)$ \\
+40 & $(7.07492,7.07493)$ & $(0.01652,0.01653)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular $0\le C_{40}-L_{40}<0.01653$. The computation verifies existence at the listed orders. The limiting assertion in the question is open to either outcome. For example, the checks do not rule out a small positive limiting gap.
+
+\subt{Why use alternating layers?}
+In Section 2 each shear changes just one component. A layer of high conductivity has a larger generator entry in the flux equation, while a layer of low conductivity has a larger entry in the potential equation. This motivates starting Newton iteration with widths estimated by factorizing the polynomial $B_N$ into alternating shear updates on its even and odd parts. These initialization choices carry no theoretical guarantee. Section 11 checks the proposed centers without relying on how they were found.
+\page{13 \quad Relation to earlier work}
+In circular geometry the cancellation of the first multipoles is the setting of the vanishing generalized polarization tensors of Ammari, Kang, Lee and Lim [1]. They propose multilayer designs to improve near cloaking. Sun and Deng [2, Theorem 6.1] give existence and, for an insulating core, uniqueness for $N$ proportional-radius coatings canceling through order $N$. Their thin-layer asymptotic result [2, Theorem 6.2] assumes regularity of the solution branch. It concerns fixed order and shrinking thickness. Here the total logarithmic thickness is fixed and the number and positions of interfaces are free.
+
+Gemida and Lim [3, Sections 4--5 and 7] construct finite laminates approximating transformed near cloaks based on multipole cancellation. Our cost bound uses two reciprocal materials with a common $K$ throughout the physical annulus and adjusts the virtual interfaces to preserve the exact zeros in the finite laminate. Deng, Liu and Tao [4] treat cancellation in noncircular geometries. Our question is confined to radial scalar conductivities.
+
+We have not located the additive asymptotic in these works. We pose it here as a separate question and offer Sections 1--12 for review. The material bound is relative to the unit background. The ratio of the largest to the smallest allowed material conductivity is $K^2$, while $K$ itself bounds both conductivity and resistivity. No material inside the hole enters this cost.
+
+\subt{References}
+
+\raggedright
+[1] H. Ammari, H. Kang, H. Lee and M. Lim. Enhancement of near cloaking using generalized polarization tensors vanishing structures. Part I. The conductivity problem. \href{https://arxiv.org/abs/1104.3936v1}{arXiv:1104.3936v1} (2011).
+
+[2] F. Sun and Y. Deng. Existence and uniqueness of Generalized Polarization Tensors vanishing structures. \href{https://arxiv.org/abs/2412.18809v1}{arXiv:2412.18809v1} (2024).
+
+[3] E. Gemida and M. Lim. Cloaking laminate design based on GPT-vanishing structures. \href{https://arxiv.org/abs/2601.17932v1}{arXiv:2601.17932v1} (2026).
+
+[4] Y. Deng, H. Liu and L. Tao. Exact high-order GPT cancellation in noncircular multilayers. \href{https://arxiv.org/abs/2609.08924v1}{arXiv:2609.08924v1} (2026).
+\end{document}
